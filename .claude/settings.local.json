@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(claude-api)",
+      "Bash(pip3 install *)",
+      "Bash(pip3 list *)",
+      "Bash(brew --version)",
+      "Bash(python3 -c \"import platform; print\\(platform.mac_ver\\(\\)[0]\\)\")",
+      "Bash(sw_vers -productVersion)",
+      "Bash(brew install *)",
+      "Bash(/opt/homebrew/bin/python3.12 *)",
+      "Bash(kill 92671)",
+      "Bash(kill 92893)",
+      "Bash(chmod +x *)",
+      "Bash(bash *)",
+      "Bash(sips -s format png /Users/kyw/project/macos-wifi/assets/onebar-logo.svg --out /tmp/onebar-test.png)",
+      "Bash(plutil -p /Users/kyw/project/macos-wifi/OneBar.app/Contents/Info.plist)",
+      "Bash(sysctl hw.memsize)",
+      "Bash(vm_stat)",
+      "Bash(pagesize)",
+      "Bash(swiftc -o /tmp/test_ref /tmp/test_ref.swift)",
+      "Bash(/tmp/test_ref)",
+      "Bash(pkill -9 onebar)",
+      "Bash(ps -eo pid,ppid,rss,comm --sort=-rss)",
+      "Bash(awk '{ *)",
+      "Bash(top -l 1 -stats \"pid,mem,command\" -mem)",
+      "Bash(ps axm *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}

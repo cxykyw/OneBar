@@ -1,0 +1,33 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 背景渐变色 -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B8CFF"/>
+      <stop offset="50%" stop-color="#7B5CFF"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <!-- 柔光效果 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Squircle 背景（macOS 标准 app 图标形状） -->
+  <rect width="1024" height="1024" rx="225" fill="url(#bg)"/>
+
+  <!-- 内发光底圈 -->
+  <circle cx="512" cy="340" r="72" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="4"/>
+
+  <!-- "One" - 圆点 -->
+  <circle cx="512" cy="340" r="56" fill="white" filter="url(#glow)"/>
+
+  <!-- "Bar" - 横条 -->
+  <rect x="220" y="550" width="584" height="56" rx="28" fill="white" filter="url(#glow)"/>
+
+  <!-- Bar 上的微光 -->
+  <rect x="220" y="550" width="584" height="20" rx="10" fill="rgba(255,255,255,0.3)"/>
+</svg>
