@@ -3,7 +3,14 @@
 cd "$(dirname "$0")"
 
 echo "📦 编译中..."
-swiftc -O -o onebar main.swift 2>&1
+swiftc -O -o onebar \
+    main.swift \
+    ScreenshotModels.swift \
+    CaptureOverlay.swift \
+    DrawingTools.swift \
+    AnnotationEditor.swift \
+    ScreenshotHistory.swift \
+    2>&1
 if [ $? -eq 0 ]; then
     echo "✅ 编译成功: $(pwd)/onebar"
     ls -lh onebar

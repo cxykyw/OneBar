@@ -15,6 +15,12 @@
 - 📊 **实时网速** — 菜单栏显示上传/下载速度，点击查看各接口详情
 - 📦 **流量统计** — 记录本次启动的累计上传/下载数据量
 - ⌨️ **快捷键大全** — 分类展示常用 macOS 快捷键，点选即可执行
+- 📸 **浮光截图** — 完整的截图 + 标注工具
+  - **截图方式**: 区域截图 / 全屏截图 / 窗口截图 / 延时截图 (3/5/10秒)
+  - **标注工具**: 矩形、椭圆、箭头、直线、自由笔、文字、高亮、马赛克、步骤编号
+  - **编辑**: 撤销 / 修改颜色 / 调整粗细 / 拖动已添加的标注
+  - **输出**: 保存为 PNG / 复制到剪贴板
+  - **历史**: 截图自动存档，支持重新编辑
 - ⏱ **自动刷新** — 每秒更新
 
 ## 文件结构
@@ -22,18 +28,23 @@
 ```
 macos-wifi/
 ├── OneBar/
-│   ├── main.swift        # 源代码
-│   ├── onebar            # 编译好的二进制
-│   └── build.sh          # 编译脚本
-├── OneBar.app/           # .app 应用包
+│   ├── main.swift              # 主入口 + 菜单 + 网络/系统/剪贴板
+│   ├── ScreenshotModels.swift  # 截图数据结构 (工具枚举、标注元素、历史记录)
+│   ├── CaptureOverlay.swift    # 截图捕获 (区域/全屏/窗口/延时)
+│   ├── DrawingTools.swift      # 标注工具状态机 (矩形/箭头/马赛克等)
+│   ├── AnnotationEditor.swift  # 标注编辑器 (画布 + 工具栏 + 导出)
+│   ├── ScreenshotHistory.swift # 截图历史管理 + 浏览窗口
+│   ├── onebar                  # 编译好的二进制
+│   └── build.sh                # 编译脚本
+├── OneBar.app/                 # .app 应用包
 │   └── Contents/
-│       ├── Info.plist    # Bundle ID: com.kyw.onebar
+│       ├── Info.plist          # Bundle ID: com.kyw.onebar
 │       └── MacOS/
 │           └── onebar
 ├── assets/
-│   └── onebar-logo.svg   # 应用图标
-├── install_launchagent.sh    # 安装开机自启
-├── uninstall_launchagent.sh  # 移除开机自启
+│   └── onebar-logo.svg         # 应用图标
+├── install_launchagent.sh      # 安装开机自启
+├── uninstall_launchagent.sh    # 移除开机自启
 └── README.md
 ```
 

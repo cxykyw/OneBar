@@ -314,7 +314,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let clipboard = ClipboardMonitor()
     private var showAllInterfaces = false
 
-    // 菜单项引用（索引 0–6 固定结构，7+ 每 tick 增删）
+    // 截图相关
+    private let captureController = CaptureOverlayController()
+    private var editorController: AnnotationEditorController?
+    private let historyManager = ScreenshotHistory()
+    private var historyBrowser: ScreenshotHistoryBrowser?
+
+    // 菜单项引用（前 7 项固定：品牌，分隔线，网速/流量/系统/内存，分隔线）
+    private let fixedItemCount = 7
     private var statusMenu: NSMenu!
     private let netSpeedItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
     private let trafficItem  = NSMenuItem(title: "", action: nil, keyEquivalent: "")
@@ -338,7 +345,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         // 0: 品牌
         let brand = NSMenuItem(title: "OneBar", action: nil, keyEquivalent: "")
-        brand.attributedTitle = NSAttributedString(string: "OneBar  🌐⌨️📋🖥️",
+        brand.attributedTitle = NSAttributedString(string: "OneBar  🌐⌨️📋📸🖥️",
             attributes: [.font: NSFont.boldSystemFont(ofSize: NSFont.systemFontSize + 1)])
         statusMenu.addItem(brand)
 
@@ -387,7 +394,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         // —— 重建 7+ 部分：先删除旧的 ——
-        while statusMenu.numberOfItems > 7 {
+        while statusMenu.numberOfItems > fixedItemCount {
             statusMenu.removeItem(at: statusMenu.numberOfItems - 1)
         }
 
@@ -428,6 +435,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let shortcutItem = NSMenuItem(title: "⌨️ 快捷键", action: nil, keyEquivalent: "")
         shortcutItem.submenu = buildShortcutMenu()
         statusMenu.addItem(shortcutItem)
+
+        let screenshotItem = NSMenuItem(title: "📸 截图", action: nil, keyEquivalent: "")
+        screenshotItem.submenu = buildScreenshotMenu()
+        statusMenu.addItem(screenshotItem)
 
         // —— 重置 + 退出 ——
         statusMenu.addItem(.separator())
@@ -519,6 +530,108 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func quitApp() { NSApplication.shared.terminate(nil) }
+
+    // MARK: - 截图
+
+    private func buildScreenshotMenu() -> NSMenu {
+        let sub = NSMenu()
+
+        let regionItem = NSMenuItem(title: "区域截图", action: #selector(captureRegion), keyEquivalent: "")
+        regionItem.target = self
+        sub.addItem(regionItem)
+
+        let fullItem = NSMenuItem(title: "全屏截图", action: #selector(captureFullScreen), keyEquivalent: "")
+        fullItem.target = self
+        sub.addItem(fullItem)
+
+        let windowItem = NSMenuItem(title: "窗口截图", action: #selector(captureWindow), keyEquivalent: "")
+        windowItem.target = self
+        sub.addItem(windowItem)
+
+        sub.addItem(.separator())
+
+        for delay in [3, 5, 10] {
+            let item = NSMenuItem(title: "延时截图 (\(delay)秒)", action: #selector(captureDelayed), keyEquivalent: "")
+            item.representedObject = delay
+            item.target = self
+            sub.addItem(item)
+        }
+
+        sub.addItem(.separator())
+
+        let histItem = NSMenuItem(title: "截图历史...", action: #selector(showHistory), keyEquivalent: "")
+        histItem.target = self
+        sub.addItem(histItem)
+
+        return sub
+    }
+
+    @objc private func captureRegion() {
+        captureController.onCapture = { [weak self] cgImage in
+            DispatchQueue.main.async {
+                let nsImage = NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
+                self?.openEditor(with: nsImage)
+            }
+        }
+        captureController.onCancel = { /* do nothing */ }
+        captureController.beginCapture(mode: .region)
+    }
+
+    @objc private func captureFullScreen() {
+        captureController.onCapture = { [weak self] cgImage in
+            DispatchQueue.main.async {
+                let nsImage = NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
+                self?.openEditor(with: nsImage)
+            }
+        }
+        captureController.onCancel = { }
+        captureController.beginCapture(mode: .fullScreen)
+    }
+
+    @objc private func captureWindow() {
+        captureController.onCapture = { [weak self] cgImage in
+            DispatchQueue.main.async {
+                let nsImage = NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
+                self?.openEditor(with: nsImage)
+            }
+        }
+        captureController.onCancel = { }
+        captureController.beginCapture(mode: .window)
+    }
+
+    @objc private func captureDelayed(_ sender: NSMenuItem) {
+        let seconds = sender.representedObject as? Int ?? 5
+        captureController.onCapture = { [weak self] cgImage in
+            DispatchQueue.main.async {
+                let nsImage = NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
+                self?.openEditor(with: nsImage)
+            }
+        }
+        captureController.onCancel = { }
+        captureController.beginCapture(mode: .delayed(seconds: seconds))
+    }
+
+    @objc private func showHistory() {
+        let browser = ScreenshotHistoryBrowser(history: historyManager)
+        browser.onReopenEditor = { [weak self] (image: NSImage, _: ScreenshotEntry) in
+            self?.openEditor(with: image)
+        }
+        browser.show()
+        historyBrowser = browser
+    }
+
+    private func openEditor(with image: NSImage) {
+        // Close previous editor if open
+        editorController?.close()
+        let editor = AnnotationEditorController(image: image)
+        editor.onClose = { [weak self] in
+            self?.editorController = nil
+        }
+        editor.onSaveScreenshot = { [weak self] (entry: ScreenshotEntry, img: NSImage, thumb: NSImage) in
+            self?.historyManager.saveEntry(entry, image: img, thumbnail: thumb)
+        }
+        editorController = editor
+    }
 }
 
 // MARK: - Entry Point

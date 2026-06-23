@@ -27,7 +27,27 @@
       "Bash(ps axm *)",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(gh auth *)",
+      "Bash(git config *)",
+      "Read(//Users/kyw/**)",
+      "Bash(ssh-keygen *)",
+      "Bash(git rm *)",
+      "Bash(echo \".DS_Store\\\\n*.icloud\")",
+      "WebFetch(domain:fg.vkr.me)",
+      "WebSearch",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\" https://fg.vkr.me/mac)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\" https://fg.vkr.me/site.js)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\" https://fg.vkr.me/mac)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\" -o /tmp/mac_s2.webp https://fg.vkr.me/assets/mac/s2.webp)",
+      "Read(//tmp/**)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\" -o /tmp/mac_hero.webp https://fg.vkr.me/assets/mac/hero.webp)",
+      "Bash(swiftc -O -o onebar_test main.swift ScreenshotModels.swift CaptureOverlay.swift DrawingTools.swift AnnotationEditor.swift ScreenshotHistory.swift)",
+      "Bash(./build.sh)",
+      "Skill(run)",
+      "Bash(open *)"
     ]
   }
 }
